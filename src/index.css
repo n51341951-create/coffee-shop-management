@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso-brown: #4B2E24;
+  --color-coffee-cream: #F5EBDD;
+  --color-warm-beige: #D9C3A5;
+  --color-dark-charcoal: #292522;
+  --color-success: #25834A;
+  --color-on-success: #FFFFFF;
+  --color-error: #C0392B;
+  --color-on-error: #FFFFFF;
+
+  --color-light-primary: #4B2E24;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EFE6E1;
+  --color-light-on-primary-container: #331910;
+  --color-light-secondary: #6C5C43;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #D9C3A5;
+  --color-light-on-secondary-container: #292522;
+  --color-light-surface: #F5EBDD;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FBF6F0;
+  --color-light-surface-container: #EFE6E1;
+  --color-light-surface-container-high: #E6D9CE;
+  --color-light-on-surface: #292522;
+  --color-light-on-surface-variant: #504440;
+  --color-light-outline: #827470;
+  --color-light-outline-variant: #D9C3A5;
+
+  --font-display: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-title: "Poppins", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

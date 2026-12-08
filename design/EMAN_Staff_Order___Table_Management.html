@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Order &amp; Table Management — EMAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="223f28daa0b3a405===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso-brown': '#4B2E24',
+        'coffee-cream': '#F5EBDD',
+        'warm-beige': '#D9C3A5',
+        'dark-charcoal': '#292522',
+        'success': '#25834A',
+        'on-success': '#FFFFFF',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B2E24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFE6E1',
+        'light-on-primary-container': '#331910',
+        'light-secondary': '#6C5C43',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9C3A5',
+        'light-on-secondary-container': '#292522',
+        'light-surface': '#F5EBDD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF6F0',
+        'light-surface-container': '#EFE6E1',
+        'light-surface-container-high': '#E6D9CE',
+        'light-on-surface': '#292522',
+        'light-on-surface-variant': '#504440',
+        'light-outline': '#827470',
+        'light-outline-variant': '#D9C3A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'urdu-body': ['16px', { lineHeight: '32px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Staff Sidebar -->
+    <aside id="staff-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg justify-between min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">coffee</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">EMAN</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Staff Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Staff navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#orders" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Live Orders</span>
+          </a>
+          <a href="#tables" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_restaurant</span>
+            <span data-design-text-token="label-lg">Table Floor</span>
+          </a>
+          <a href="../menu/MenuOrdering.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-lg">Counter POS</span>
+          </a>
+          <a href="../owner/OwnerDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Owner View</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Shift Status</span>
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Morning · Barista Desk</span>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">POS Connected</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="mobile-staff-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Order &amp; Table Queue</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant hidden sm:block" data-design-text-token="body-md">Accept incoming orders, update prep status, and manage tables</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../menu/MenuOrdering.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">New Counter Order</span>
+            </a>
+
+            <div class="flex items-center gap-gutter-xs pl-2 border-l border-light-outline-variant">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">BA</span>
+              <div class="hidden sm:flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Bilal Ahmed</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cashier &amp; Barista</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Live Order Queue Section -->
+        <section id="orders" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Order status filters" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+                <button role="tab" aria-selected="true" class="status-tab px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change" data-status="all">
+                  <span data-design-text-token="label-sm">All (6)</span>
+                </button>
+                <button role="tab" aria-selected="false" class="status-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-status="new">
+                  <span data-design-text-token="label-sm">New (2)</span>
+                </button>
+                <button role="tab" aria-selected="false" class="status-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-status="preparing">
+                  <span data-design-text-token="label-sm">Preparing (2)</span>
+                </button>
+                <button role="tab" aria-selected="false" class="status-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-status="ready">
+                  <span data-design-text-token="label-sm">Ready (1)</span>
+                </button>
+                <button role="tab" aria-selected="false" class="status-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-status="completed">
+                  <span data-design-text-token="label-sm">Completed (1)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Order 1: New -->
+            <article data-status="new" class="order-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">#EMN-2050</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dine-in · Table 04 · 2m ago</p>
+                  </div>
+                  <span class="order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">New</span>
+                </header>
+                <ul class="flex flex-col gap-1 py-2 border-y border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <li data-design-text-token="body-md">2× Classic Cappuccino (Oat Milk)</li>
+                  <li data-design-text-token="body-md">1× Tomato Basil Soup (Garlic Toast)</li>
+                </ul>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 1,850</span>
+                  <p class="font-label text-label-sm text-success" data-design-text-token="label-sm">Paid · JazzCash</p>
+                </div>
+                <button type="button" class="advance-btn px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Accept</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Order 2: New -->
+            <article data-status="new" class="order-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">#EMN-2049</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Takeaway · Hamza T. · 4m ago</p>
+                  </div>
+                  <span class="order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">New</span>
+                </header>
+                <ul class="flex flex-col gap-1 py-2 border-y border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <li data-design-text-token="body-md">1× Iced Caramel Latte (Large)</li>
+                  <li data-design-text-token="body-md">1× Spiced Masala Chai (Low Sugar)</li>
+                </ul>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 1,180</span>
+                  <p class="font-label text-label-sm text-success" data-design-text-token="label-sm">Paid · Easypaisa</p>
+                </div>
+                <button type="button" class="advance-btn px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Accept</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Order 3: Preparing -->
+            <article data-status="preparing" class="order-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">#EMN-2048</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dine-in · Table 02 · 7m ago</p>
+                  </div>
+                  <span class="order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Preparing</span>
+                </header>
+                <ul class="flex flex-col gap-1 py-2 border-y border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <li data-design-text-token="body-md">1× Kashmiri Pink Chai (Pot)</li>
+                  <li data-design-text-token="body-md">1× House Americano (Extra Shot)</li>
+                </ul>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 1,400</span>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pay at Counter · Cash</p>
+                </div>
+                <button type="button" class="advance-btn px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Mark Ready</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Order 4: Preparing -->
+            <article data-status="preparing" class="order-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">#EMN-2047</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Delivery · Zainab R. · 11m ago</p>
+                  </div>
+                  <span class="order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">Preparing</span>
+                </header>
+                <ul class="flex flex-col gap-1 py-2 border-y border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <li data-design-text-token="body-md">2× Cold Brew Reserve (Sweet Cream)</li>
+                </ul>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 1,180</span>
+                  <p class="font-label text-label-sm text-success" data-design-text-token="label-sm">Paid · Card</p>
+                </div>
+                <button type="button" class="advance-btn px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Mark Ready</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Order 5: Ready -->
+            <article data-status="ready" class="order-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">#EMN-2046</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Takeaway · Counter · 14m ago</p>
+                  </div>
+                  <span class="order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Ready</span>
+                </header>
+                <ul class="flex flex-col gap-1 py-2 border-y border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <li data-design-text-token="body-md">1× Classic Cappuccino (Regular)</li>
+                </ul>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 550</span>
+                  <p class="font-label text-label-sm text-success" data-design-text-token="label-sm">Paid · Cash</p>
+                </div>
+                <button type="button" class="advance-btn px-4 py-2 rounded bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Complete</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Order 6: Completed -->
+            <article data-status="completed" class="order-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <h2 class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">#EMN-2045</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dine-in · Table 06 · 22m ago</p>
+                  </div>
+                  <span class="order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                </header>
+                <ul class="flex flex-col gap-1 py-2 border-y border-light-outline-variant font-body text-body-md text-light-on-surface">
+                  <li data-design-text-token="body-md">2× Kashmiri Pink Chai (Cup)</li>
+                </ul>
+              </div>
+              <footer class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 840</span>
+                  <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Receipt #R-2045</p>
+                </div>
+                <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Served</span>
+              </footer>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Table Availability Floor View -->
+        <section id="tables" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Table Availability</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tap any table to cycle between Available, Occupied, and Reserved.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm">
+              <span class="inline-flex items-center gap-1.5 text-light-on-surface" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>Available (4)</span>
+              <span class="inline-flex items-center gap-1.5 text-light-on-surface" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>Occupied (3)</span>
+              <span class="inline-flex items-center gap-1.5 text-light-on-surface" data-design-text-token="label-sm"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span>Reserved (1)</span>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <button type="button" data-table-state="available" class="table-tile p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-1 hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Table 01</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">2 Seats · Available</span>
+            </button>
+
+            <button type="button" data-table-state="occupied" class="table-tile p-gutter-md rounded-lg border border-light-primary bg-light-primary-container text-left flex flex-col gap-1 transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-primary-container tabular-nums" data-design-text-token="title-lg">Table 02</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">4 Seats · Occupied</span>
+            </button>
+
+            <button type="button" data-table-state="available" class="table-tile p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-1 hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Table 03</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">2 Seats · Available</span>
+            </button>
+
+            <button type="button" data-table-state="occupied" class="table-tile p-gutter-md rounded-lg border border-light-primary bg-light-primary-container text-left flex flex-col gap-1 transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-primary-container tabular-nums" data-design-text-token="title-lg">Table 04</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">4 Seats · Occupied</span>
+            </button>
+
+            <button type="button" data-table-state="reserved" class="table-tile p-gutter-md rounded-lg border border-light-outline-variant bg-light-secondary-container text-left flex flex-col gap-1 transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-secondary-container tabular-nums" data-design-text-token="title-lg">Table 05</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-secondary-container" data-design-text-token="body-md">6 Seats · Reserved</span>
+            </button>
+
+            <button type="button" data-table-state="occupied" class="table-tile p-gutter-md rounded-lg border border-light-primary bg-light-primary-container text-left flex flex-col gap-1 transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-primary-container tabular-nums" data-design-text-token="title-lg">Table 06</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">2 Seats · Occupied</span>
+            </button>
+
+            <button type="button" data-table-state="available" class="table-tile p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-1 hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Table 07</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">4 Seats · Available</span>
+            </button>
+
+            <button type="button" data-table-state="available" class="table-tile p-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-left flex flex-col gap-1 hover:border-light-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">Table 08</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+              </div>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">6 Seats · Available</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-staff-btn');
+      var sidebar = document.getElementById('staff-sidebar');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+        });
+      }
+
+      var statusTabs = document.querySelectorAll('.status-tab');
+      var orderCards = document.querySelectorAll('.order-card');
+      statusTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-status');
+          statusTabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'status-tab px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'status-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+          });
+          orderCards.forEach(function (card) {
+            if (target === 'all' || card.getAttribute('data-status') === target) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.advance-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.order-card');
+          if (!card) return;
+          var badge = card.querySelector('.order-badge');
+          var st = card.getAttribute('data-status');
+          if (st === 'new') {
+            card.setAttribute('data-status', 'preparing');
+            badge.className = 'order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm';
+            badge.innerHTML = '<span data-design-text-token="label-sm">Preparing</span>';
+            btn.innerHTML = '<span data-design-text-token="label-lg">Mark Ready</span>';
+          } else if (st === 'preparing') {
+            card.setAttribute('data-status', 'ready');
+            badge.className = 'order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm';
+            badge.innerHTML = '<span data-design-text-token="label-sm">Ready</span>';
+            btn.innerHTML = '<span data-design-text-token="label-lg">Complete</span>';
+          } else if (st === 'ready') {
+            card.setAttribute('data-status', 'completed');
+            badge.className = 'order-badge shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm';
+            badge.innerHTML = '<span data-design-text-token="label-sm">Completed</span>';
+            btn.remove();
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

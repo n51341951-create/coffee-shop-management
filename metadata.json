@@ -1,0 +1,6 @@
+{
+  "name": "EMAN — Artisanal Coffee, Tea & Kitchen",
+  "description": "Artisanal coffee shop ordering, table management, inventory tracking, customer loyalty & reviews, and owner analytics for EMAN Coffee & Kitchen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

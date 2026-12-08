@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management — EMAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="223f28daa0b3a405===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso-brown': '#4B2E24',
+        'coffee-cream': '#F5EBDD',
+        'warm-beige': '#D9C3A5',
+        'dark-charcoal': '#292522',
+        'success': '#25834A',
+        'on-success': '#FFFFFF',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B2E24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFE6E1',
+        'light-on-primary-container': '#331910',
+        'light-secondary': '#6C5C43',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9C3A5',
+        'light-on-secondary-container': '#292522',
+        'light-surface': '#F5EBDD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF6F0',
+        'light-surface-container': '#EFE6E1',
+        'light-surface-container-high': '#E6D9CE',
+        'light-on-surface': '#292522',
+        'light-on-surface-variant': '#504440',
+        'light-outline': '#827470',
+        'light-outline-variant': '#D9C3A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'urdu-body': ['16px', { lineHeight: '32px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Owner Sidebar (matches OwnerDashboard.html) -->
+    <aside id="inv-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg justify-between min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">coffee</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">EMAN</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Owner Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Owner navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../owner/OwnerDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../menu/MenuOrdering.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg">Menu &amp; Prices</span>
+          </a>
+          <a href="#inventory" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="../owner/OwnerDashboard.html#reviews" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">reviews</span>
+            <span data-design-text-token="label-lg">Reviews</span>
+          </a>
+          <a href="../owner/OwnerDashboard.html#sales" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Sales Reports</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Branch</span>
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Gulberg III, Lahore</span>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">99.5% Uptime · Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="mobile-inv-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Inventory Management</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant hidden sm:block" data-design-text-token="body-md">Track ingredient stock levels, expiry dates, and suppliers</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View 3 stock alerts" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">3</span>
+              </span>
+            </button>
+
+            <div class="flex items-center gap-gutter-xs pl-2 border-l border-light-outline-variant">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">SK</span>
+              <div class="hidden sm:flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Saad Khan</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Owner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="inventory" class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- Summary Metrics -->
+        <section aria-label="Inventory summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Tracked Ingredients</span>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">24</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Coffee · Dairy · Tea · Kitchen</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Low Stock Alerts</span>
+            <p class="font-headline text-headline-md text-error tabular-nums" data-design-text-token="headline-md">3</p>
+            <span class="font-label text-label-sm text-error" data-design-text-token="label-sm">Reorder needed today</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Expiring Within 7d</span>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">2</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Dairy &amp; fresh herbs</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Active Suppliers</span>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">6</p>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">All verified vendors</span>
+          </article>
+        </section>
+
+        <!-- Controls & Stock Table -->
+        <section class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Stock status filter" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container">
+                <button role="tab" aria-selected="true" class="inv-tab px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change" data-filter="all">
+                  <span data-design-text-token="label-sm">All (8)</span>
+                </button>
+                <button role="tab" aria-selected="false" class="inv-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-filter="low">
+                  <span data-design-text-token="label-sm">Low Stock (3)</span>
+                </button>
+                <button role="tab" aria-selected="false" class="inv-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-filter="ok">
+                  <span data-design-text-token="label-sm">In Stock (5)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="relative w-full md:w-64">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="inv-search" type="search" placeholder="Search ingredient or supplier..." aria-label="Search inventory" class="w-full pl-10 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">
+                  <th class="py-3 pr-4" data-design-text-token="label-sm">Ingredient</th>
+                  <th class="py-3 px-4" data-design-text-token="label-sm">Available</th>
+                  <th class="py-3 px-4" data-design-text-token="label-sm">Min Stock</th>
+                  <th class="py-3 px-4" data-design-text-token="label-sm">Expiry</th>
+                  <th class="py-3 px-4" data-design-text-token="label-sm">Supplier</th>
+                  <th class="py-3 px-4" data-design-text-token="label-sm">Status</th>
+                  <th class="py-3 pl-4 text-right" data-design-text-token="label-sm">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+                <tr class="inv-row" data-status="low" data-name="arabica espresso beans lahore roasters">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Arabica Espresso Beans</td>
+                  <td class="py-3.5 px-4 tabular-nums qty-cell" data-qty="1.4" data-unit="kg" data-min="3.0" data-design-text-token="body-md">1.4 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">3.0 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">2027-02-15</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">Lahore Roasters</td>
+                  <td class="py-3.5 px-4">
+                    <span class="status-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">Low Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <button type="button" class="restock-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">+5 kg</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="inv-row" data-status="low" data-name="fresh whole milk nurpur dairy">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fresh Whole Milk</td>
+                  <td class="py-3.5 px-4 tabular-nums qty-cell" data-qty="4.0" data-unit="L" data-min="10.0" data-design-text-token="body-md">4.0 L</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">10.0 L</td>
+                  <td class="py-3.5 px-4 tabular-nums text-error" data-design-text-token="body-md">2026-12-08</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">Nurpur Dairy</td>
+                  <td class="py-3.5 px-4">
+                    <span class="status-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">Low Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <button type="button" class="restock-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">+12 L</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="inv-row" data-status="low" data-name="green cardamom pods akbari spice">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Green Cardamom Pods</td>
+                  <td class="py-3.5 px-4 tabular-nums qty-cell" data-qty="180" data-unit="g" data-min="500" data-design-text-token="body-md">180 g</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">500 g</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">2027-06-30</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">Akbari Spice Co.</td>
+                  <td class="py-3.5 px-4">
+                    <span class="status-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-error text-on-error font-label text-label-sm" data-design-text-token="label-sm">Low Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <button type="button" class="restock-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors duration-state-change">
+                      <span data-design-text-token="label-sm">+500 g</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="inv-row" data-status="ok" data-name="kashmiri tea leaves peshawar tea house">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kashmiri Tea Leaves</td>
+                  <td class="py-3.5 px-4 tabular-nums" data-design-text-token="body-md">4.5 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">1.5 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">2027-04-20</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">Peshawar Tea House</td>
+                  <td class="py-3.5 px-4">
+                    <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr class="inv-row" data-status="ok" data-name="oat milk barista blend greenvalley">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Oat Milk (Barista)</td>
+                  <td class="py-3.5 px-4 tabular-nums" data-design-text-token="body-md">16.0 L</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">6.0 L</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">2027-01-18</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">GreenValley Imports</td>
+                  <td class="py-3.5 px-4">
+                    <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr class="inv-row" data-status="ok" data-name="caramel syrup house monin pk">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Caramel Syrup</td>
+                  <td class="py-3.5 px-4 tabular-nums" data-design-text-token="body-md">8.0 L</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">2.5 L</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">2027-08-10</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">Beverage Craft PK</td>
+                  <td class="py-3.5 px-4">
+                    <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr class="inv-row" data-status="ok" data-name="vine tomatoes fresh farms">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fresh Vine Tomatoes</td>
+                  <td class="py-3.5 px-4 tabular-nums" data-design-text-token="body-md">12.0 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">5.0 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-error" data-design-text-token="body-md">2026-12-07</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">Kasur Fresh Farms</td>
+                  <td class="py-3.5 px-4">
+                    <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr class="inv-row" data-status="ok" data-name="pistachio kernels akbari spice">
+                  <td class="py-3.5 pr-4 font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Pistachio Kernels</td>
+                  <td class="py-3.5 px-4 tabular-nums" data-design-text-token="body-md">2.2 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">0.8 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums text-light-on-surface-variant" data-design-text-token="body-md">2027-05-01</td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant" data-design-text-token="body-md">Akbari Spice Co.</td>
+                  <td class="py-3.5 px-4">
+                    <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="py-3.5 pl-4 text-right">
+                    <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Healthy</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-inv-btn');
+      var sidebar = document.getElementById('inv-sidebar');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+        });
+      }
+
+      var tabs = document.querySelectorAll('.inv-tab');
+      var rows = document.querySelectorAll('.inv-row');
+      var searchInput = document.getElementById('inv-search');
+      var activeFilter = 'all';
+
+      function filterRows() {
+        var q = searchInput && searchInput.value ? searchInput.value.trim().toLowerCase() : '';
+        rows.forEach(function (row) {
+          var matchesFilter = activeFilter === 'all' || row.getAttribute('data-status') === activeFilter;
+          var matchesQuery = !q || (row.getAttribute('data-name') || '').indexOf(q) !== -1;
+          row.classList.toggle('hidden', !(matchesFilter && matchesQuery));
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter') || 'all';
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'inv-tab px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'inv-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+          });
+          filterRows();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterRows);
+      }
+
+      document.querySelectorAll('.restock-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('.inv-row');
+          if (!row) return;
+          var qtyCell = row.querySelector('.qty-cell');
+          var pill = row.querySelector('.status-pill');
+          if (qtyCell && pill) {
+            var unit = qtyCell.getAttribute('data-unit') || '';
+            var min = parseFloat(qtyCell.getAttribute('data-min') || '0');
+            var next = unit === 'g' ? 680 : unit === 'L' ? 16.0 : 6.4;
+            qtyCell.textContent = next + ' ' + unit;
+            if (next >= min) {
+              row.setAttribute('data-status', 'ok');
+              pill.className = 'status-pill shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success text-on-success font-label text-label-sm';
+              pill.innerHTML = '<span data-design-text-token="label-sm">In Stock</span>';
+              btn.replaceWith(Object.assign(document.createElement('span'), {
+                className: 'font-label text-label-sm text-light-on-surface-variant',
+                textContent: 'Healthy'
+              }));
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

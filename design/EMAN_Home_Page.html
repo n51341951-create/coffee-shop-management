@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMAN — Artisanal Coffee, Tea &amp; Kitchen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="223f28daa0b3a405===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso-brown': '#4B2E24',
+        'coffee-cream': '#F5EBDD',
+        'warm-beige': '#D9C3A5',
+        'dark-charcoal': '#292522',
+        'success': '#25834A',
+        'on-success': '#FFFFFF',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B2E24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFE6E1',
+        'light-on-primary-container': '#331910',
+        'light-secondary': '#6C5C43',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9C3A5',
+        'light-on-secondary-container': '#292522',
+        'light-surface': '#F5EBDD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF6F0',
+        'light-surface-container': '#EFE6E1',
+        'light-surface-container-high': '#E6D9CE',
+        'light-on-surface': '#292522',
+        'light-on-surface-variant': '#504440',
+        'light-outline': '#827470',
+        'light-outline-variant': '#D9C3A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'urdu-body': ['16px', { lineHeight: '32px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">coffee</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">EMAN</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Coffee &amp; Kitchen</span>
+          </div>
+        </a>
+
+        <!-- Primary Nav -->
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#top" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Home</a>
+          <a href="#menu" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Menu</a>
+          <a href="#reviews" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Reviews</a>
+          <a href="#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Visit Us</a>
+        </nav>
+
+        <!-- Global Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="lang-toggle" type="button" aria-label="Switch language between English and Urdu" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-sm">EN / اردو</span>
+          </button>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open shopping cart" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span id="cart-count" data-design-text-token="label-sm">2</span>
+            </span>
+          </button>
+
+          <button data-component-id="button-header-signin" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Welcome Section -->
+      <section class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Open Now · Dine-in, Takeaway &amp; Delivery</span>
+            </div>
+
+            <h1 id="hero-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Crafted espresso, steeped chai &amp; warm bowls.
+            </h1>
+
+            <p id="hero-subtitle" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Order fresh from your table or online for quick pickup. Pay effortlessly with Cash, Card, JazzCash, or Easypaisa and earn EMAN rewards on every cup.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a href="#menu" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+                <span data-design-text-token="label-lg">Explore Menu</span>
+              </a>
+
+              <a href="#reviews" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="label-lg">Track Order</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEmPr0veJV4ExQE9CZ5hOptP2aT8R-5-SyUi9yGrPfpLbzpIDt-Wg51Xz7BRcUc7h0266E7f9Wa_1TCWXhMGQMzjAzvCezr7afBgfDYr4cZ9SKeO9a8qomhTgWjDPUuTK3pCb087RLDPL8dDYJmm4GSEX3qvwzerxSB6Rm0-tAHfAkIofoZ_QtKrPDYwTSgFEUQyLRfmmeS4Qxh1PUAAEi4vzaFBAY3hECIyxgzL83kFfFLb3v6KqJ4A" alt="EMAN Coffee Shop espresso bar with freshly poured latte art" class="w-full h-80 md:h-[420px] object-cover" data-stitch-original-src="51c480b16213ab34===../../images/hero_coffee_shop.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Categories -->
+      <section class="max-w-7xl mx-auto px-page-margin pb-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Browse by Category</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Four signature sections prepared fresh to order.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <a href="#menu" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARahPggPvl0fP3h0XMR17C69FmtzYRYkOrklrdhEneKfGn7Xr4KoZlK_KUggJP44H4voqIn8hLjmbRB-WW_kEg_vpyOi_eaKmdbyBcOHIWwCMe8UMYZP2mHjSLcAgu2aUsURTzSuPD_cqQnMbWng-MN0gyii9PJ63WBtLtnKHqexR7enWJKhW7tU3n-NdFlYrj-wU6u-z_H5M2ugwNKhoWcgrvFCZMyx8uFrDJT3BqmP8FdfBcfK7Ohw" alt="Hot Coffee" class="w-16 h-16 rounded object-cover shrink-0" data-stitch-original-src="5c7f056dea0c9ced===../../images/prod_cappuccino.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">Hot Coffee</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">8 brews · From PKR 420</p>
+            </div>
+            <span class="material-symbols-outlined text-light-outline group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="#menu" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDSUTGErsMcxatketSgFDeMu8t4wSz0OwWV729KuHFibHWlW6377mY5JjfUoEKrBWeGSrS4GxvdbaVcC4q9zd9POx8PtTprmsODU7g97GxjXIgvVFL4gOJym0IjOn6zCT2mm3Ungi1Vw4Gz2rLD8lBM3nqftQDEjoyxxg2EvY8jzXlzHzuUKOCTu7g0s8hUJwnUY5zS-cpywtDCaGjScenAZTM2rNixt_wkHGQxNEmYa_EKwB5fQ0Qmw" alt="Cold Coffee" class="w-16 h-16 rounded object-cover shrink-0" data-stitch-original-src="d71a0537e1f4d476===../../images/prod_iced_latte.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">Cold Coffee</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">6 iced blends · From PKR 590</p>
+            </div>
+            <span class="material-symbols-outlined text-light-outline group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="#menu" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBs4Igog5uh6e3B5wr3qOwvNi9cks9x6UALKcgZ5B2GrS7iAi-xf44p2DVxVVno9w3s07Rji62DnG6Pg2GNuZJlFjoCzFIiNvm4dPA__wggekEIqAx34C5OGexp0f1j2dyP5YsEo0EMwBuyRYWWjOXriM_iTxKOTjzMPeSkMKcdhIwI0yFsvXKz_M56E5gurX1TMAq1R3bDuMkWqrqjv9Bs7_W2W6bQgI6imQ8vWNsOdf7kyJmh6cqXXwwcKg" alt="Tea" class="w-16 h-16 rounded object-cover shrink-0" data-stitch-original-src="3479d1035a31844d===../../images/prod_kashmiri_chai.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">Tea</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">5 loose-leaf · From PKR 360</p>
+            </div>
+            <span class="material-symbols-outlined text-light-outline group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="#menu" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md h-full transition-colors duration-state-change hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrM5vvHqAdBAfVH0qufY3H2QIBZ97Wn1-jE7GepzQbb8U1J8vvCGyWlpwBE_MN57hZo-ilHpJQZsVHuk8c6mYjYWX0sjLgxYm4d1TI6rlGJYjrYCxHR7kbNDA9cEYk0O1BsSbG96n-FdmkoEYEWJKpQ8M7R68WUcGtD1n-JE8a-xaFn-FjXRVtrMHEXnY5EWnwUOVhihcKv4qDae8OqvQsfb7YU2woGk6DlrLEQV5jlz2NVOf8SbRqgQ" alt="Soup" class="w-16 h-16 rounded object-cover shrink-0" data-stitch-original-src="56069f04e67edaed===../../images/prod_tomato_soup.jpg">
+            <div class="flex-1 min-w-0">
+              <h3 class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">Soup</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">4 warm bowls · From PKR 750</p>
+            </div>
+            <span class="material-symbols-outlined text-light-outline group-hover:text-light-primary transition-colors duration-state-change" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Products -->
+      <section id="menu" class="max-w-7xl mx-auto px-page-margin pb-section">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">House Favorites</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Most ordered across dine-in and online pickup.</p>
+          </div>
+
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Filter featured products" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+              <button role="tab" aria-selected="true" class="filter-tab px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change" data-category="all">
+                <span data-design-text-token="label-sm">All</span>
+              </button>
+              <button role="tab" aria-selected="false" class="filter-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-category="hot">
+                <span data-design-text-token="label-sm">Hot Coffee</span>
+              </button>
+              <button role="tab" aria-selected="false" class="filter-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-category="cold">
+                <span data-design-text-token="label-sm">Cold Coffee</span>
+              </button>
+              <button role="tab" aria-selected="false" class="filter-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-category="tea">
+                <span data-design-text-token="label-sm">Tea</span>
+              </button>
+              <button role="tab" aria-selected="false" class="filter-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-category="soup">
+                <span data-design-text-token="label-sm">Soup</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Product 1 -->
+          <article data-category="hot" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrARahPggPvl0fP3h0XMR17C69FmtzYRYkOrklrdhEneKfGn7Xr4KoZlK_KUggJP44H4voqIn8hLjmbRB-WW_kEg_vpyOi_eaKmdbyBcOHIWwCMe8UMYZP2mHjSLcAgu2aUsURTzSuPD_cqQnMbWng-MN0gyii9PJ63WBtLtnKHqexR7enWJKhW7tU3n-NdFlYrj-wU6u-z_H5M2ugwNKhoWcgrvFCZMyx8uFrDJT3BqmP8FdfBcfK7Ohw" alt="Classic Cappuccino" class="w-full h-48 object-cover" data-stitch-original-src="5c7f056dea0c9ced===../../images/prod_cappuccino.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Classic Cappuccino</h3>
+                  <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Regular · Large</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                  Double-shot espresso topped with velvety micro-foam.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-2 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 550</span>
+              <button type="button" class="add-to-order inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 2 -->
+          <article data-category="cold" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDSUTGErsMcxatketSgFDeMu8t4wSz0OwWV729KuHFibHWlW6377mY5JjfUoEKrBWeGSrS4GxvdbaVcC4q9zd9POx8PtTprmsODU7g97GxjXIgvVFL4gOJym0IjOn6zCT2mm3Ungi1Vw4Gz2rLD8lBM3nqftQDEjoyxxg2EvY8jzXlzHzuUKOCTu7g0s8hUJwnUY5zS-cpywtDCaGjScenAZTM2rNixt_wkHGQxNEmYa_EKwB5fQ0Qmw" alt="Iced Caramel Latte" class="w-full h-48 object-cover" data-stitch-original-src="d71a0537e1f4d476===../../images/prod_iced_latte.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Iced Caramel Latte</h3>
+                  <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Regular · Large</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                  Chilled espresso over ice with house caramel drizzle.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-2 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 680</span>
+              <button type="button" class="add-to-order inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 3 -->
+          <article data-category="tea" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBs4Igog5uh6e3B5wr3qOwvNi9cks9x6UALKcgZ5B2GrS7iAi-xf44p2DVxVVno9w3s07Rji62DnG6Pg2GNuZJlFjoCzFIiNvm4dPA__wggekEIqAx34C5OGexp0f1j2dyP5YsEo0EMwBuyRYWWjOXriM_iTxKOTjzMPeSkMKcdhIwI0yFsvXKz_M56E5gurX1TMAq1R3bDuMkWqrqjv9Bs7_W2W6bQgI6imQ8vWNsOdf7kyJmh6cqXXwwcKg" alt="Kashmiri Pink Chai" class="w-full h-48 object-cover" data-stitch-original-src="3479d1035a31844d===../../images/prod_kashmiri_chai.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Kashmiri Pink Chai</h3>
+                  <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Cup · Pot</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                  Slow-brewed green tea with cardamom and pistachios.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-2 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 420</span>
+              <button type="button" class="add-to-order inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 4 -->
+          <article data-category="soup" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant overflow-hidden flex flex-col justify-between h-full">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrM5vvHqAdBAfVH0qufY3H2QIBZ97Wn1-jE7GepzQbb8U1J8vvCGyWlpwBE_MN57hZo-ilHpJQZsVHuk8c6mYjYWX0sjLgxYm4d1TI6rlGJYjrYCxHR7kbNDA9cEYk0O1BsSbG96n-FdmkoEYEWJKpQ8M7R68WUcGtD1n-JE8a-xaFn-FjXRVtrMHEXnY5EWnwUOVhihcKv4qDae8OqvQsfb7YU2woGk6DlrLEQV5jlz2NVOf8SbRqgQ" alt="Tomato Basil Soup" class="w-full h-48 object-cover" data-stitch-original-src="56069f04e67edaed===../../images/prod_tomato_soup.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tomato Basil Soup</h3>
+                  <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Single Bowl</span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">
+                  Roasted vine tomatoes blended with basil and sourdough.
+                </p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-2 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 750</span>
+              <button type="button" class="add-to-order inline-flex items-center gap-gutter-xs px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-on-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Customer Reviews -->
+      <section id="reviews" class="max-w-7xl mx-auto px-page-margin pb-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Guest Reviews</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Verified feedback from recent dine-in and takeaway orders.</p>
+          </div>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="self-start sm:self-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-lg">Leave a Review</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Ayesha Siddiqui</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dine-in · Table 04</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5.0 ★</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                The Kashmiri Chai and roasted tomato soup arrived piping hot. Ordering straight from our table was effortless.
+              </p>
+            </div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">2 days ago</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Hamza Tariq</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Takeaway · JazzCash</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4.8 ★</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Ordered an Iced Caramel Latte before leaving the office and picked it up right on time using live order tracking.
+              </p>
+            </div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">4 days ago</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Zainab Raza</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Delivery · Loyalty Member</p>
+                </div>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5.0 ★</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Consistent espresso roast every single morning. Redeemed my loyalty points on today&#39;s cappuccino!
+              </p>
+            </div>
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">1 week ago</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer & Contact Information -->
+    <footer id="contact" class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">EMAN Coffee Shop</span>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Gulberg III, Main Boulevard, Lahore · Open daily 8:00 AM – 11:30 PM
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Accepted Payments</span>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Cash · Visa &amp; Mastercard · JazzCash · Easypaisa
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Contact &amp; Support</span>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              +92 300 412 8890 · hello@emancoffee.pk
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var countEl = document.getElementById('cart-count');
+      var buttons = document.querySelectorAll('.add-to-order');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var current = parseInt(countEl.textContent || '0', 10);
+          countEl.textContent = String(current + 1);
+        });
+      });
+
+      var tabs = document.querySelectorAll('.filter-tab');
+      var cards = document.querySelectorAll('.product-card');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var cat = tab.getAttribute('data-category');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'filter-tab px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'filter-tab px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+          });
+          cards.forEach(function (card) {
+            if (cat === 'all' || card.getAttribute('data-category') === cat) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

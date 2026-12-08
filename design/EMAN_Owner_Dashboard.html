@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard — EMAN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="223f28daa0b3a405===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso-brown': '#4B2E24',
+        'coffee-cream': '#F5EBDD',
+        'warm-beige': '#D9C3A5',
+        'dark-charcoal': '#292522',
+        'success': '#25834A',
+        'on-success': '#FFFFFF',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B2E24',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFE6E1',
+        'light-on-primary-container': '#331910',
+        'light-secondary': '#6C5C43',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9C3A5',
+        'light-on-secondary-container': '#292522',
+        'light-surface': '#F5EBDD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF6F0',
+        'light-surface-container': '#EFE6E1',
+        'light-surface-container-high': '#E6D9CE',
+        'light-on-surface': '#292522',
+        'light-on-surface-variant': '#504440',
+        'light-outline': '#827470',
+        'light-outline-variant': '#D9C3A5',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'urdu-body': ['16px', { lineHeight: '32px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Owner Sidebar (Desktop) -->
+    <aside id="owner-sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-lg justify-between min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">coffee</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">EMAN</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Owner Portal</span>
+          </div>
+        </a>
+
+        <nav aria-label="Owner navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../menu/MenuOrdering.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg">Menu &amp; Prices</span>
+          </a>
+          <a href="#inventory" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="#reviews" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">reviews</span>
+            <span data-design-text-token="label-lg">Reviews</span>
+          </a>
+          <a href="#sales" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Sales Reports</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Branch</span>
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Gulberg III, Lahore</span>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">99.5% Uptime · Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button id="mobile-nav-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Owner Dashboard</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant hidden sm:block" data-design-text-token="body-md">Live operations, sales, stock alerts &amp; guest feedback</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="View 3 stock and review alerts" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">3</span>
+              </span>
+            </button>
+
+            <div class="flex items-center gap-gutter-xs pl-2 border-l border-light-outline-variant">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">SK</span>
+              <div class="hidden sm:flex flex-col">
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Saad Khan</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Owner</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="overview" class="flex-1 p-page-margin flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+
+        <!-- KPI Summary Cards -->
+        <section aria-label="Key business metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Total Revenue</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">payments</span>
+            </div>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">PKR 184,500</p>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">+14.2% vs last week</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Total Orders</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">receipt_long</span>
+            </div>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">312</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Dine-in · Takeaway · Delivery</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Active Orders</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">local_cafe</span>
+            </div>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">14</p>
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Avg prep time: 9 mins</span>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Customers</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">group</span>
+            </div>
+            <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">1,048</p>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">412 loyalty members</span>
+          </article>
+        </section>
+
+        <!-- Sales Chart & Popular Products -->
+        <div id="sales" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Weekly Sales Bar Chart -->
+          <section class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Weekly Sales (PKR)</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Daily revenue across counter and online orders</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Last 7 Days</span>
+            </header>
+
+            <div class="grid grid-cols-7 gap-gutter-sm items-end h-52 pt-4 border-b border-light-outline-variant pb-2">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">21k</span>
+                <div class="w-full max-w-[36px] bg-light-secondary-container rounded-t h-24"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">24k</span>
+                <div class="w-full max-w-[36px] bg-light-secondary-container rounded-t h-28"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">19k</span>
+                <div class="w-full max-w-[36px] bg-light-secondary-container rounded-t h-20"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">28k</span>
+                <div class="w-full max-w-[36px] bg-light-secondary-container rounded-t h-32"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">31k</span>
+                <div class="w-full max-w-[36px] bg-light-primary rounded-t h-36"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">34k</span>
+                <div class="w-full max-w-[36px] bg-light-primary rounded-t h-40"></div>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">27k</span>
+                <div class="w-full max-w-[36px] bg-light-secondary-container rounded-t h-32"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-gutter-sm text-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Mon</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tue</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Wed</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Thu</span>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Fri</span>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Sat</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sun</span>
+            </div>
+          </section>
+
+          <!-- Popular Products -->
+          <section class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Popular Products</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Top sellers by cup &amp; bowl volume</p>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Classic Cappuccino</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">94 orders · Hot Coffee</p>
+                </div>
+                <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 51,700</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kashmiri Pink Chai</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">82 orders · Tea</p>
+                </div>
+                <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 34,440</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Iced Caramel Latte</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">67 orders · Cold Coffee</p>
+                </div>
+                <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 45,560</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tomato Basil Soup</p>
+                  <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">41 orders · Soup</p>
+                </div>
+                <span class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">PKR 30,750</span>
+              </li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Inventory Warnings & Review Moderation -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Inventory Warnings -->
+          <section id="inventory" class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Inventory Warnings</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ingredients below minimum threshold</p>
+              </div>
+              <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3 Low</span>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Arabica Espresso Beans</p>
+                  <p class="font-body text-body-md text-error tabular-nums" data-design-text-token="body-md">1.4 kg left (Min: 3.0 kg)</p>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Restock</span>
+                </button>
+              </li>
+
+              <li class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fresh Whole Milk</p>
+                  <p class="font-body text-body-md text-error tabular-nums" data-design-text-token="body-md">4.0 L left (Min: 10.0 L)</p>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Restock</span>
+                </button>
+              </li>
+
+              <li class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Green Cardamom Pods</p>
+                  <p class="font-body text-body-md text-error tabular-nums" data-design-text-token="body-md">180 g left (Min: 500 g)</p>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Restock</span>
+                </button>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Recent Reviews & Moderation -->
+          <section id="reviews" class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Recent Reviews</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Approve, hide, or reply to customer feedback</p>
+              </div>
+              <span class="shrink-0 whitespace-nowrap font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">4.9 ★ Avg</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <article class="review-item p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ayesha Siddiqui</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant ml-2" data-design-text-token="label-sm">5.0 ★ · Dine-in</span>
+                  </div>
+                  <span class="review-status px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  The Kashmiri Chai and roasted tomato soup arrived piping hot. Ordering straight from our table was effortless.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                  <button type="button" class="approve-review-btn px-3 py-1.5 rounded bg-success text-on-success font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+                    <span data-design-text-token="label-sm">Approve</span>
+                  </button>
+                  <button type="button" class="hide-review-btn px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-sm">Hide</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="review-item p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Hamza Tariq</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant ml-2" data-design-text-token="label-sm">4.8 ★ · Takeaway</span>
+                  </div>
+                  <span class="review-status px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Ordered an Iced Caramel Latte before leaving the office and picked it up right on time using live order tracking.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                  <button type="button" class="hide-review-btn px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-sm">Hide</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-nav-btn');
+      var sidebar = document.getElementById('owner-sidebar');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+        });
+      }
+
+      document.querySelectorAll('.approve-review-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.review-item');
+          var badge = card ? card.querySelector('.review-status') : null;
+          if (badge) {
+            badge.className = 'review-status px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm';
+            badge.innerHTML = '<span data-design-text-token="label-sm">Published</span>';
+          }
+        });
+      });
+
+      document.querySelectorAll('.hide-review-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.review-item');
+          var badge = card ? card.querySelector('.review-status') : null;
+          if (badge) {
+            badge.className = 'review-status px-2.5 py-0.5 rounded-full bg-error text-on-error font-label text-label-sm';
+            badge.innerHTML = '<span data-design-text-token="label-sm">Hidden</span>';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

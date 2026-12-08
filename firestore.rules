@@ -1,0 +1,291 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'n51341951@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStaffOrAdmin() {
+      return isAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/staff/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidMenuItem(data) {
+      return data.keys().hasAll(['name', 'category', 'description', 'basePrice', 'sizes', 'customizations', 'imageUrl', 'available', 'orderCount', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'category', 'description', 'basePrice', 'sizes', 'customizations', 'imageUrl', 'available', 'orderCount', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.category in ['hot', 'cold', 'tea', 'soup']
+        && data.description is string && data.description.size() >= 4 && data.description.size() <= 240
+        && data.basePrice is number && data.basePrice >= 0 && data.basePrice <= 50000
+        && data.sizes is list && data.sizes.size() >= 1 && data.sizes.size() <= 5 && data.sizes[0] is map
+        && data.customizations is list && data.customizations.size() >= 1 && data.customizations.size() <= 6 && data.customizations[0] is string
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 500
+        && data.available is bool
+        && data.orderCount is number && data.orderCount >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCafeTable(data) {
+      return data.keys().hasAll(['name', 'seats', 'location', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'seats', 'location', 'status', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 40
+        && data.seats is number && data.seats >= 1 && data.seats <= 24
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 60
+        && data.status in ['available', 'occupied', 'reserved']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['orderNumber', 'customerId', 'customerName', 'customerPhone', 'customerEmail', 'orderType', 'fulfillmentDetail', 'items', 'subtotal', 'loyaltyDiscount', 'tax', 'total', 'paymentMethod', 'paymentStatus', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderNumber', 'customerId', 'customerName', 'customerPhone', 'customerEmail', 'orderType', 'fulfillmentDetail', 'items', 'subtotal', 'loyaltyDiscount', 'tax', 'total', 'paymentMethod', 'paymentStatus', 'status', 'createdAt', 'updatedAt'])
+        && data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 24 && data.orderNumber.matches('^#?[a-zA-Z0-9\\-]+$')
+        && isValidId(data.customerId)
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+        && data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 24
+        && data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 120
+        && data.orderType in ['dinein', 'takeaway', 'delivery']
+        && data.fulfillmentDetail is string && data.fulfillmentDetail.size() >= 2 && data.fulfillmentDetail.size() <= 160
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 20 && data.items[0] is map
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000
+        && data.loyaltyDiscount is number && data.loyaltyDiscount >= 0 && data.loyaltyDiscount <= 10000
+        && data.tax is number && data.tax >= 0 && data.tax <= 100000
+        && data.total is number && data.total >= 0 && data.total <= 600000
+        && data.paymentMethod in ['jazzcash', 'easypaisa', 'card', 'cash']
+        && data.paymentStatus in ['paid', 'counter']
+        && data.status in ['new', 'preparing', 'ready', 'completed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['orderId', 'orderLabel', 'authorId', 'authorName', 'orderTypeLabel', 'rating', 'comment', 'suggestions', 'status', 'teamReply', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['orderId', 'orderLabel', 'authorId', 'authorName', 'orderTypeLabel', 'rating', 'comment', 'suggestions', 'status', 'teamReply', 'createdAt', 'updatedAt'])
+        && isValidId(data.orderId)
+        && data.orderLabel is string && data.orderLabel.size() >= 3 && data.orderLabel.size() <= 120
+        && isValidId(data.authorId)
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80
+        && data.orderTypeLabel is string && data.orderTypeLabel.size() >= 2 && data.orderTypeLabel.size() <= 80
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 4 && data.comment.size() <= 600
+        && data.suggestions is string && data.suggestions.size() <= 400
+        && data.status in ['pending', 'published', 'hidden']
+        && data.teamReply is string && data.teamReply.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInventoryItem(data) {
+      return data.keys().hasAll(['name', 'availableQty', 'minStock', 'unit', 'expiryDate', 'supplier', 'restockAmount', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'availableQty', 'minStock', 'unit', 'expiryDate', 'supplier', 'restockAmount', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.availableQty is number && data.availableQty >= 0 && data.availableQty <= 100000
+        && data.minStock is number && data.minStock >= 0 && data.minStock <= 50000
+        && data.unit in ['kg', 'L', 'g']
+        && data.expiryDate is string && data.expiryDate.size() == 10 && data.expiryDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.supplier is string && data.supplier.size() >= 2 && data.supplier.size() <= 80
+        && data.restockAmount is number && data.restockAmount >= 1 && data.restockAmount <= 10000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPublic(data) {
+      return data.keys().hasAll(['displayName', 'role', 'loyaltyPoints', 'completedOrders', 'memberSince', 'preferredLang', 'updatedAt'])
+        && data.keys().hasOnly(['displayName', 'role', 'loyaltyPoints', 'completedOrders', 'memberSince', 'preferredLang', 'updatedAt'])
+        && data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80
+        && data.role in ['customer', 'staff', 'owner']
+        && data.loyaltyPoints is number && data.loyaltyPoints >= 0 && data.loyaltyPoints <= 1000000
+        && data.completedOrders is number && data.completedOrders >= 0 && data.completedOrders <= 100000
+        && data.memberSince is string && data.memberSince.size() >= 4 && data.memberSince.size() <= 40
+        && data.preferredLang in ['en', 'ur']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['email', 'phone', 'defaultAddress', 'orderAlerts', 'loyaltyAlerts', 'preferredWallet', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'phone', 'defaultAddress', 'orderAlerts', 'loyaltyAlerts', 'preferredWallet', 'updatedAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 24
+        && data.defaultAddress is string && data.defaultAddress.size() <= 240
+        && data.orderAlerts is bool
+        && data.loyaltyAlerts is bool
+        && data.preferredWallet is string && data.preferredWallet.size() <= 60
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collections ---
+
+    match /menuItems/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isValidId(itemId) && isAdmin() && isValidMenuItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) && isAdmin() && isValidMenuItem(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    match /tables/{tableId} {
+      allow get: if isValidId(tableId);
+      allow list: if true;
+      allow create: if isValidId(tableId) && isAdmin() && isValidCafeTable(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(tableId) && isStaffOrAdmin() && isValidCafeTable(incoming()) && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(tableId) && isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isStaffOrAdmin() || (isSignedIn() && existing().customerId == request.auth.uid));
+      allow list: if isStaffOrAdmin() || (isSignedIn() && existing().customerId == request.auth.uid);
+      allow create: if isValidId(orderId)
+        && isVerifiedUser()
+        && isValidOrder(incoming())
+        && incoming().customerId == request.auth.uid
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().customerId == existing().customerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isStaffOrAdmin()
+            && existing().status != 'completed'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'paymentStatus', 'updatedAt'])
+            && (
+              (existing().status == 'new' && incoming().status == 'preparing') ||
+              (existing().status == 'preparing' && incoming().status == 'ready') ||
+              (existing().status == 'ready' && incoming().status == 'completed') ||
+              incoming().status == existing().status
+            )
+          )
+        );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().status == 'published' || isStaffOrAdmin() || (isSignedIn() && existing().authorId == request.auth.uid));
+      allow list: if existing().status == 'published' || isStaffOrAdmin() || (isSignedIn() && existing().authorId == request.auth.uid);
+      allow create: if isValidId(reviewId)
+        && isVerifiedUser()
+        && isValidReview(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().teamReply == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(reviewId)
+        && isAdmin()
+        && isValidReview(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'teamReply', 'updatedAt']);
+      allow delete: if isValidId(reviewId) && isAdmin();
+    }
+
+    match /inventory/{itemId} {
+      allow get: if isValidId(itemId) && isStaffOrAdmin();
+      allow list: if isStaffOrAdmin();
+      allow create: if isValidId(itemId) && isAdmin() && isValidInventoryItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) && isStaffOrAdmin() && isValidInventoryItem(incoming()) && incoming().updatedAt == request.time
+        && (isAdmin() || incoming().diff(existing()).affectedKeys().hasOnly(['availableQty', 'updatedAt']));
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserPublic(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (incoming().role == 'customer' && incoming().loyaltyPoints == 420)
+        );
+      allow update: if isValidId(userId)
+        && isValidUserPublic(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isVerifiedUser()
+            && isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().loyaltyPoints >= 0
+            && incoming().loyaltyPoints <= existing().loyaltyPoints + 25
+            && incoming().completedOrders >= existing().completedOrders
+            && incoming().completedOrders <= existing().completedOrders + 1
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLang', 'loyaltyPoints', 'completedOrders', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /private/profile {
+        allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isVerifiedUser() && (isOwner(userId) || isAdmin()) && isValidUserPrivate(incoming()) && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isVerifiedUser() && (isOwner(userId) || isAdmin()) && isValidUserPrivate(incoming()) && incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(uid) && isAdmin();
+    }
+
+    match /staff/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(uid) && isAdmin();
+    }
+
+    match /meta/seedState {
+      allow get: if isSignedIn();
+      allow create, update: if isAdmin()
+        && incoming().keys().hasAll(['seeded', 'updatedAt'])
+        && incoming().keys().hasOnly(['seeded', 'updatedAt'])
+        && incoming().seeded is bool
+        && incoming().updatedAt == request.time;
+    }
+  }
+}
